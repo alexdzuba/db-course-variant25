@@ -21,7 +21,7 @@ show=i=>{
  panel.hidden=true;oldShow(i);
  $('progress').style.width=(pageNo+1)*100/12+'%';
  if(document.body.classList.contains('fallback')){
- let im=$('backup');im.hidden=[2,3,4,8,9].includes(pageNo);if(!im.hidden)im.src='assets/model'+pageNo+'.png';
+ let im=$('backup');im.hidden=[2,3,4,8,9].includes(pageNo);if(!im.hidden)im.src='docs/assets/'+(pageNo===7?'passport':[1,5].includes(pageNo)?'bag':'plane')+'.png';
  $('hint').textContent=''
  }
 };

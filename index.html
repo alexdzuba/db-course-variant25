@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Турагентство / Александр Дзюба</title>
-<link rel="stylesheet" href="assets/show.css">
+<link rel="stylesheet" href="docs/assets/show.css">
 <main id="stage">
 <header>ОПБД &nbsp; / &nbsp; ВАРИАНТ 25 <span id="num"></span></header>
 <section class="sky"><small>База данных</small><h1>Турагентство</h1><p>Дзюба Александр Сергеевич<br>Группа 5рпо</p></section>
@@ -13,7 +13,7 @@
 <tr><td>2НФ</td><td>Сумма зависит только от заявки. Храним её один раз.</td></tr>
 <tr><td>3НФ</td><td>Страну определяем через отель и убираем из заявки.</td></tr>
 <tr><td>НФБК</td><td>В учебном примере каждый определитель служит ключом своей таблицы.</td></tr></table></section>
-<section class="paper"><h2>Как связаны 17 таблиц?</h2><a href="docs/erd.svg" target="_blank"><img id="erd" src="docs/core.svg" alt="Полная схема PostgreSQL"></a><aside><b>Заявка</b><p>Связывает клиента, сотрудника и выбранный тур.</p><b>Участники</b><p>Один турист может поехать в несколько туров.</p><b>Оплаты</b><p>Каждый взнос хранится отдельной строкой.</p></aside></section>
+<section class="paper"><h2>Как связаны 17 таблиц?</h2><a href="docs/erd.svg" target="_blank"><img id="erd" src="docs/assets/core.svg" alt="Полная схема PostgreSQL"></a><aside><b>Заявка</b><p>Связывает клиента, сотрудника и выбранный тур.</p><b>Участники</b><p>Один турист может поехать в несколько туров.</p><b>Оплаты</b><p>Каждый взнос хранится отдельной строкой.</p></aside></section>
 <section><h2>Страховка для Ильи</h2><p>Полис DEMO-1 относится к заявке № 101 и туристу № 2.</p><strong>101 / 2</strong><p>Составной внешний ключ проверяет эту пару в списке участников. Если подставить Олега из другой заявки, PostgreSQL отклонит запись.</p></section>
 <section class="sky"><h2>Когда бронь готова?</h2><p>Для подтверждения заявки № 101 нужно внести 120 000 ₽.</p><strong id="paid">40 000 ₽</strong><p id="status">Заявка ожидает оплаты</p><button id="pay">Доплатить 80 000 ₽</button></section>
 <section><h2>Кто видит паспорт?</h2><p id="role">Агент проверяет номер документа перед оформлением тура.</p><strong id="pass">P101</strong><p>Паспорт действует до 01.02.2031.</p><button id="switcher">Войти как менеджер</button></section>
@@ -48,7 +48,4 @@ let paid=false,manager=false;
 $('pay').onclick=()=>{paid=!paid;$('paid').textContent=paid?'120 000 ₽':'40 000 ₽';$('status').textContent=paid?'Триггер обновил сумму. Бронь подтверждена.':'Заявка ожидает оплаты';$('pay').textContent=paid?'Отменить второй взнос':'Доплатить 80 000 ₽';$('paid').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],480)};
 $('switcher').onclick=()=>{manager=!manager;$('pass').textContent=manager?'Скрыто':'P101';$('role').textContent=manager?'Менеджер видит тип и срок действия документа туриста № 1.':'Агент проверяет номер документа перед оформлением тура.';$('switcher').textContent=manager?'Войти как агент':'Войти как менеджер'};
 show(0)
-</script><script src="assets/three.min.js"></script><script src="assets/flight.js?v=4"></script><script src="assets/demo.js?v=4"></script></html>
-
-
-
+</script><script src="docs/assets/three.min.js"></script><script src="docs/assets/flight.js?v=4"></script><script src="docs/assets/demo.js?v=4"></script></html>
