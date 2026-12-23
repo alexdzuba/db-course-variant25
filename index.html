@@ -48,5 +48,6 @@ let paid=false,manager=false;
 $('pay').onclick=()=>{paid=!paid;$('paid').textContent=paid?'120 000 ₽':'40 000 ₽';$('status').textContent=paid?'Триггер обновил сумму. Бронь подтверждена.':'Заявка ожидает оплаты';$('pay').textContent=paid?'Отменить второй взнос':'Доплатить 80 000 ₽';$('paid').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],480)};
 $('switcher').onclick=()=>{manager=!manager;$('pass').textContent=manager?'Скрыто':'P101';$('role').textContent=manager?'Менеджер видит тип и срок действия документа туриста № 1.':'Агент проверяет номер документа перед оформлением тура.';$('switcher').textContent=manager?'Войти как агент':'Войти как менеджер'};
 show(0)
-</script><script src="assets/three.min.js"></script><script src="assets/flight.js"></script><script src="assets/demo.js"></script></html>
+</script><script src="assets/three.min.js"></script><script src="assets/flight.js?v=3"></script><script src="assets/demo.js"></script></html>
+
 

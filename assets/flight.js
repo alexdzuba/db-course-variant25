@@ -30,9 +30,31 @@ function flight(){
  foil([[1.62,.25],[2.6,1.35],[2.99,1.35],[2.89,.1]],blue,true);
  foil([[2.39,1.09],[2.61,1.34],[2.98,1.34],[2.96,1.09]],orange,true).position.z=-.028;
  for(let k of [-1,1]){
- for(let i=0;i<24;i++)if(i!==12)oval(-1.91+i*.132,.089,k*.406,.037,.056,.015,ink);
- oval(-2.575,.15,k*.156,.205,.085,.176,ink).rotation.z=.34;
- foil([[-.72,k*.25],[1.04,k*3.1],[1.35,k*3.1],[.81,k*.28]],white);
+ foil([[2.39,1.09],[2.61,1.34],[2.98,1.34],[2.96,1.09]],orange,true).position.z=k*.048;
+ for(let i=0;i<23;i++)if(i!==12)oval(-1.91+i*.132,.089,k*.406,.037,.056,.015,ink);
+ 
+ // Windshield panels follow the radius of the forward fuselage.
+ function panel(a,b,y0,y1,c,offset=.014){
+ let pos=[],ids=[];
+ for(let j=0;j<=16;j++){
+ let q=a+(b-a)*j/16;
+ for(let h of [0,1]){
+ let x=q+.094*h,y=y0+(y1-y0)*h;
+ let r=x< -2.54?.34+(x+2.54)*.3846:x< -2.29?.34+(x+2.54)*.252:x< -2?.403+(x+2.29)*.0517:.418;
+ pos.push(x,y,k*Math.sqrt((r+offset)**2-y*y))}
+ if(j){let l=j*2;ids.push(l-2,l-1,l,l,l-1,l+1)}}
+ let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(ids);g.computeVertexNormals();mesh(g,c)}
+ panel(-2.69,-2.535,.092,.218,ink);
+ panel(-2.519,-2.38,.092,.218,ink);
+ panel(-2.365,-2.265,.092,.218,ink);
+ for(let x of [-2.108,-.325,1.255]){
+ box(x,.014,k*.419,.146,.35,.012,metal);
+ box(x,.014,k*.428,.122,.33,.011,white);
+ oval(x,.087,k*.437,.031,.039,.012,ink)}
+ panel(-1.94,1.38,-.16,-.134,blue,.004);
+ panel(-1.94,1.38,-.207,-.178,orange,.004);
+ 
+ foil([[-.86,k*.25],[1.04,k*3.1],[1.35,k*3.1],[.81,k*.28]],white);
  foil([[2.04,k*.1],[2.89,k*1.27],[3.09,k*1.27],[2.8,k*.1]],white).position.y=.12;
  let tip=foil([[1.03,-.08],[1.26,.29],[1.39,.29],[1.35,-.08]],orange,true);tip.position.z=k*3.1;
  box(-.15,-.23,k*1.14,.6,.35,.08,metal);
@@ -78,4 +100,5 @@ function flight(){
  function tick(t){if(!window.still)render(t);requestAnimationFrame(tick)}tick(0)
 }
 try{flight()}catch(e){console.warn(e);document.body.classList.add('fallback')}
+
 
