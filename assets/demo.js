@@ -26,7 +26,6 @@ show=i=>{
  }
 };
 show(pageNo);
-$('pay').addEventListener('click',()=>{let m=document.querySelector('canvas');if(m&&paid&&!still)m.animate([{transform:'none'},{transform:'translate(-120px,-145px) scale(.5) rotate(12deg)',opacity:0,offset:.46},{transform:'translate(350px,140px)',opacity:0,offset:.48},{transform:'none',opacity:1}],{duration:1500,easing:'ease-in-out'})});
 $('switcher').addEventListener('click',()=>{let m=document.querySelector('canvas');if(m&&!still)m.animate([{transform:'perspective(900px) rotateY(0)'},{transform:'perspective(900px) rotateY(360deg)'}],850)});
 let start;
 addEventListener('touchstart',e=>{start=e.target.tagName==='CANVAS'?null:e.touches[0].clientX},{passive:true});

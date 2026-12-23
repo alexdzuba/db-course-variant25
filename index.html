@@ -24,7 +24,7 @@
 <table><tr><th>Тур «Ликия»</th><th>Цена в каталоге</th><th>Договор № 101</th></tr><tr><td>При переносе</td><td>120 000 ₽</td><td>120 000 ₽</td></tr><tr><td>После изменения</td><td><b>135 000 ₽</b></td><td>120 000 ₽</td></tr></table><p>Сумма договора остаётся прежней. Для новой продажи агент видит обновлённый тариф.</p></section>
 <section><h2>Тесты в PostgreSQL 17</h2><p>После удаления второго взноса бронь снова ждёт оплаты. Попытку переплатить даже на рубль база отклоняет.</p><p>Менеджер получает отказ при прямом запросе к таблице документов.</p><p>Повторная запись той же цены не создаёт лишнюю версию.</p></section>
 <section class="sky"><h2>Бронь подтверждена</h2><strong>120 000 ₽</strong><p>Анна внесла всю сумму двумя платежами. В отчёте одна продажа, а в списке пассажиров два человека.</p><a class="source" href="https://github.com/alexdzuba/db-course-variant25" target="_blank">github.com/alexdzuba/db-course-variant25</a></section>
-<img hidden id="backup" class="model" alt=""><pre hidden id="code"></pre><div id="progress"></div><nav><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Далее">→</button><span id="hint">Вращайте модель мышью</span><button id="sql">SQL</button><button id="fs">На весь экран</button></nav>
+<img hidden id="backup" class="model" alt=""><pre hidden id="code"></pre><div id="progress"></div><nav><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Далее">→</button><span id="hint">Вращайте модель мышью</span><button id="replay" hidden>↻ Пролёт</button><button id="sql">SQL</button><button id="fs">На весь экран</button></nav>
 </main>
 <script>
 const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('section')];
@@ -48,6 +48,7 @@ let paid=false,manager=false;
 $('pay').onclick=()=>{paid=!paid;$('paid').textContent=paid?'120 000 ₽':'40 000 ₽';$('status').textContent=paid?'Триггер обновил сумму. Бронь подтверждена.':'Заявка ожидает оплаты';$('pay').textContent=paid?'Отменить второй взнос':'Доплатить 80 000 ₽';$('paid').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],480)};
 $('switcher').onclick=()=>{manager=!manager;$('pass').textContent=manager?'Скрыто':'P101';$('role').textContent=manager?'Менеджер видит тип и срок действия документа туриста № 1.':'Агент проверяет номер документа перед оформлением тура.';$('switcher').textContent=manager?'Войти как агент':'Войти как менеджер'};
 show(0)
-</script><script src="assets/three.min.js"></script><script src="assets/flight.js?v=3"></script><script src="assets/demo.js"></script></html>
+</script><script src="assets/three.min.js"></script><script src="assets/flight.js?v=4"></script><script src="assets/demo.js?v=4"></script></html>
+
 
 

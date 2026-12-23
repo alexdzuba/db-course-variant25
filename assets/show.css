@@ -45,3 +45,5 @@ section.sky p{text-shadow:0 2px 6px #06224f}
 section.sky .source{text-shadow:0 1px 5px #03143c}
 section.on p{animation:enter .8s both}section.on strong{animation:enter 1s both}
 @media(prefers-reduced-motion:reduce){main.sky{animation:none}}
+#replay{font-size:17px;padding:10px 20px;margin-left:12px}
+.sky nav button:hover{background:#ffbb70;color:#061a3a}
