@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F1F5FF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 23
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #1961DF
+skinparam classFontColor #063878
+skinparam ArrowColor #2460BA
+hide circle
+hide empty members
+entity "Тур" as t
+entity "Клиент" as c
+entity "Заявка" as b
+entity "Платёж" as p
+entity "Участник" as m
+entity "Турист" as a
+entity "Документ" as d
+c ||--o{ b
+t ||--o{ b
+b ||--o{ m
+b ||--o{ p
+a ||--o{ m
+a ||--o{ d
+@enduml

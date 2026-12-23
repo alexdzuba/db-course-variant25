@@ -1,0 +1,20 @@
+-- Демонстрация после run.sql. Данные в конце возвращаются в исходное состояние.
+begin;
+set local search_path=travel,pg_catalog;
+delete from payment where id=2;
+select id,total,paid,status from booking where id=101;
+insert into payment values(2,101,80000);
+select id,total,paid,status from booking where id=101;
+select operation,delta,actor from payment_log where booking_id=101 order by id;
+set local role v25_agent;
+table travel.agent_documents;
+reset role;
+set local role v25_manager;
+table travel.manager_documents;
+table travel.sales;
+table travel.country_sales;
+reset role;
+update tour set current_price=135000 where id=1;
+select * from price_periods where tour_id=1 order by version;
+select total from booking where id=101;
+rollback;
