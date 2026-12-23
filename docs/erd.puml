@@ -1,0 +1,123 @@
+@startuml
+!pragma layout smetana
+hide circle
+skinparam shadowing false
+skinparam classBackgroundColor #EAF4FF
+skinparam classBorderColor #2866AD
+entity booking {
+* id : integer
+  client_id : integer
+  employee_id : integer
+  tour_id : integer
+  total : numeric
+  paid : numeric
+  status : text
+}
+entity carrier {
+* id : integer
+  name : text
+}
+entity client {
+* id : integer
+  name : text
+  phone : text
+}
+entity commission {
+* booking_id : integer
+* partner_id : integer
+  amount : numeric
+}
+entity country {
+* id : integer
+  name : text
+}
+entity document {
+* id : integer
+  tourist_id : integer
+  kind : text
+  number : text
+  expires : date
+}
+entity employee {
+* id : integer
+  name : text
+  job : text
+}
+entity hotel {
+* id : integer
+  country_id : integer
+  name : text
+  city : text
+}
+entity insurance {
+* policy : text
+  booking_id : integer
+  tourist_id : integer
+  insurer : text
+}
+entity participant {
+* booking_id : integer
+* tourist_id : integer
+  relation : text
+}
+entity partner {
+* id : integer
+  name : text
+}
+entity payment {
+* id : integer
+  booking_id : integer
+  amount : numeric
+  received_at : timestamptz
+}
+entity payment_log {
+* id : bigint
+  booking_id : integer
+  payment_id : integer
+  operation : text
+  delta : numeric
+  actor : text
+  logged_at : timestamptz
+}
+entity price_history {
+* version : bigint
+  tour_id : integer
+  price : numeric
+  valid_from : timestamptz
+}
+entity review {
+* booking_id : integer
+  stars : smallint
+  body : text
+}
+entity tour {
+* id : integer
+  title : text
+  hotel_id : integer
+  carrier_id : integer
+  departure : date
+  arrival : date
+  current_price : numeric
+}
+entity tourist {
+* id : integer
+  name : text
+  born : date
+}
+country ||--o{ hotel
+hotel ||--o{ tour
+carrier ||--o{ tour
+tourist ||--o{ document
+booking ||--o{ commission
+partner ||--o{ commission
+booking ||--o{ payment_log
+client ||--o{ booking
+employee ||--o{ booking
+tour ||--o{ booking
+booking ||--o{ participant
+tourist ||--o{ participant
+booking ||--o{ payment
+participant ||--o{ insurance
+booking ||--o| review
+tour ||--o{ price_history
+@enduml
